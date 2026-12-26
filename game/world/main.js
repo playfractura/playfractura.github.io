@@ -350,7 +350,8 @@
     S.time += dt; G.U.uTime.value = S.time;
     for (let i = tweens.length - 1; i >= 0; i--) { const w = tweens[i]; w.t = Math.min(1, w.t + dt / w.dur); w.fn(w.t); if (w.t >= 1) { tweens.splice(i, 1); if (w.done) w.done(); } }
     for (let i = timers.length - 1; i >= 0; i--) { const w = timers[i]; if ((w.t -= dt) <= 0) { timers.splice(i, 1); w.fn(); } }
-    if (sayT > 0 && S.mode === "play" && (sayT -= dt) <= 0) $("tip").hidden = true; $("tip").style.visibility = S.mode === "play" ? "" : "hidden"; if (banT > 0 && (banT -= dt) <= 0) $("banner").hidden = true;
+    if (sayT > 0 && S.mode === "play" && (sayT -= dt) <= 0) $("tip").hidden = true; $("tip").style.visibility = S.mode === "play" ? "" : "hidden"; if (sayT > 0 && FW.screen.low && FW.pad.on && S.mode === "play") { const r = (k) => $(k).getBoundingClientRect(), l = Math.max(r("stick").right, r("h-boons").right) + 8, w = r("b-roll").left - 8 - l; $("tip").style.setProperty("--tl", l + w / 2 + "px"); $("tip").style.setProperty("--tw", w + "px"); }          // sideways, tips fit between the powers and the buttons
+    if (banT > 0 && (banT -= dt) <= 0) $("banner").hidden = true;
     FW.pad.update(dt, S.mode === "play"); if (S.mode !== "menu") { FW.player.update(dt, hero, S.mode === "play"); world(dt); RU.update(dt); } updateSparks(dt); moveCamera(dt); R.update(dt, S.time, S.mode === "title" ? v.set(4, 0, 0).clone() : pl.pos, camera, realmApi); FW.ask.update(dt); FW.forge.update(dt); FW.lesson.update(); moveTags(); cursor(dt); FW.story.update(dt);
   }
   const render = () => G.render(cv.focus, cv.range, cv.dim);

@@ -47,5 +47,5 @@
   // Worked out from where it will settle, not from where it is, so the camera does not chase it while it slides.
   const side = () => (E.hidden || q || narrow() ? 0 : FW.screen.low ? FW.screen.l + 20 + E.offsetWidth : 16 + Math.max(230, Math.min(460, innerWidth * 0.27))), top = () => (E.hidden || q || !narrow() ? 0 : Math.min(E.offsetHeight + 60, E.getBoundingClientRect().bottom));
   E.addEventListener("click", dock);
-  FW.ask = { how, key, tell, show, back, hide, dock, work, update, visible, side, top, reading: () => !!q, esc };
+  FW.ask = { how, key, tell, show, back, hide, dock, work, update, visible, side, top, reading: () => !!q, esc, fit };
 })(window);

@@ -15,7 +15,7 @@
   function free() { id = null; stick.x = stick.y = 0; $("stick").classList.remove("on"); $("nub").style.transform = ""; }
   function drop() { hit = null; $("b-hit").classList.remove("on"); }
   function face() { const s = api.use() || ""; if (s === shown && $("b-hit").firstChild) return; shown = s; $("b-hit").innerHTML = svg(s ? "use" : "hit") + `<b>${s || "Attack"}</b>`; $("b-hit").classList.toggle("use", !!s); $("b-hit").setAttribute("aria-label", s || "Attack"); }
-  function size() { document.documentElement.style.setProperty("--pad", Math.max(0.78, Math.min(1.15, innerWidth / 390, innerHeight / 370)).toFixed(3)); }
+  function size() { document.documentElement.style.setProperty("--pad", Math.max(0.69, Math.min(1.15, innerWidth / 390, innerHeight / 370)).toFixed(3)); }
   function init(o) {
     api = o; if (!on) return; document.body.classList.add("pad"); $("stick").hidden = $("b-hit").hidden = false; size(); addEventListener("resize", size); face();
     const s = $("stick"), b = $("b-hit"), hold = (e, q) => { e.preventDefault(); try { q.setPointerCapture(e.pointerId); } catch (x) { /* synthetic pointer */ } };

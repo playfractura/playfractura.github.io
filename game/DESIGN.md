@@ -387,6 +387,8 @@ Built for a phone held sideways. Upright works too, and the start screen says si
 - **Round it, inner ring:** Roll, Heavy, Whirl. **Outer ring:** Swords above Whirl, then Fire and Bolt, so nothing reaches towards the stick. A move that is not unlocked yet shows with a lock, and a tap says to unlock it in the Shop. Heavy has a button of its own, because fast tapping would set off a double tap by accident and half a button is easy to miss.
 - **Top left:** avatar, health and experience, with the goal under them. **Top right:** menu, time, coins and relics, one under another. **Top centre:** the boss's health and short tips.
 - Tapping the ground, an enemy or an anvil still works. A mouse and keyboard see none of this.
+- **Sideways, puzzles have three columns**: the question, the picture, the buttons. The picture always has the full height. A hint for a step goes under the picture. It holds with the browser's tabs showing, down to 247 px of height.
+- **Sideways, nothing is written over the player**: level names go along the top edge, tips along the bottom between the powers and the buttons.
 - **Floor puzzles**: the question and the step share one box at the top, small enough that the floor keeps well over half the screen. Answers show above every other label. On a phone each jar shows a number and a coin instead of words.
 - **He stays in the middle of the screen**, a little above it upright. On a computer the view leans toward the next gate. On a phone it only leans in the boss's arena, and then straight up the screen.
 - **The arrow** stands over the next thing to do. When that is out of sight it goes to the edge of the free part of the screen and turns to point there.

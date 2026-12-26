@@ -59,8 +59,8 @@
     if (!cur.miss) say(cur.phase === "build" ? (cur.kit ? cur.kit.intro : opener()) : (cur.kit && cur.kit.then) || ""); paint();
   }
   const thing = () => { const l = cur.rift.legend[cur.rift.legend.length - 1]; return l[cur.exam ? 1 : 0].replace(/s$/, ""); };
-  function opener() { if (cur.lesson) return ""; const r = cur.rift, one = r.rows.find((x) => x.units === 1); return r.rows.some((x) => cur.st.rows[x.key].units) ? "" : cur.coach ? fill(`Give {${one.key}} 1 block. How many blocks does {a} need?`) : `Draw the bars. Then place the number${r.knowns.length > 1 ? "s" : ""}.`; }
-  function close() { cur.open = false; FW.ask.hide(); cur.rig.visible = false; $("forge").hidden = true; hideLabels(); }
+  function opener() { if (cur.lesson) return ""; const r = cur.rift, one = r.rows.find((x) => x.units === 1); return r.rows.some((x) => cur.st.rows[x.key].units) ? "" : cur.coach ? fill(`Give {${one.key}} 1 block. How many blocks does {a} need?`) : FW.screen.low ? `Draw bars. Place the number${r.knowns.length > 1 ? "s" : ""}.` : `Draw the bars. Then place the number${r.knowns.length > 1 ? "s" : ""}.`; }
+  function close() { cur.open = false; document.body.classList.remove("aside"); FW.ask.hide(); cur.rig.visible = false; $("forge").hidden = true; hideLabels(); }
   function leave() { if (cur.onLeave) return cur.onLeave(); close(); api.left(); }
   function hideLabels() { [slotEls, nameEls, kitEls].forEach((m) => Object.values(m).forEach((e) => (e.hidden = true))); }
   function end() { if (!cur) return; scene.remove(cur.rig); hideLabels(); $("forge").hidden = true; FW.ask.hide(); cur = null; }
@@ -206,7 +206,7 @@
       const rows = $("frows"); rows.innerHTML = "";
       r.rows.forEach((row) => {
         const d = document.createElement("div"), n = esc(nameOf(row)); d.className = "frow"; d.dataset.row = row.key;
-        d.innerHTML = `<span>${cur.exam ? "" : row.emoji + " "}${n}</span><button type="button" data-d="-1" aria-label="Remove a block from ${n}">−</button><output>${cur.st.rows[row.key].units}</output><button type="button" data-d="1" aria-label="Add a block to ${n}">+</button>` + (r.variant === "trio" ? `<button type="button" class="ex${cur.st.rows[row.key].extra ? " on" : ""}" aria-label="Extra piece on ${n}">+ bit more</button>` : "");
+        d.innerHTML = `<span>${cur.exam ? "" : `<i class="emo">${row.emoji} </i>`}${n}</span><button type="button" data-d="-1" aria-label="Remove a block from ${n}">−</button><output>${cur.st.rows[row.key].units}</output><button type="button" data-d="1" aria-label="Add a block to ${n}">+</button>` + (r.variant === "trio" ? `<button type="button" class="ex${cur.st.rows[row.key].extra ? " on" : ""}" aria-label="Extra piece on ${n}">+ bit more</button>` : "");
         d.querySelectorAll("[data-d]").forEach((b) => (b.onclick = () => setUnits(row.key, +b.dataset.d)));
         const ex = d.querySelector(".ex"); if (ex) ex.onclick = () => toggleExtra(row.key);
         rows.appendChild(d);
@@ -256,10 +256,12 @@
     ["c"].forEach((k) => { if (!cur.rift.rows.some((r) => r.key === k) && nameEls[k]) nameEls[k].hidden = true; });
   }
   // Camera: fit the rails between the question card and the dock, whatever the screen shape.
+  // A phone held sideways: the buttons stand in a column on the right and the picture has the whole height between them and the question.
+  function place() { const on = FW.screen.low && !cur.reading, B = document.body.classList; if (on !== B.contains("aside")) { B.toggle("aside", on); FW.ask.fit(); } }
   function view() {
-    const left0 = FW.ask.side(), w = innerWidth - left0, h = innerHeight, sideways = -left0 / 2, top = Math.max(8, FW.ask.top()), bot = cur.reading && !FW.screen.low ? innerHeight - 40 : cur.reading ? innerHeight - 150 : ($("coach").hidden || FW.screen.low ? $("fdock") : $("coach")).getBoundingClientRect().top, free = Math.max(80, bot - top), tan = Math.tan((FOV * Math.PI) / 360);
+    place(); const aside = !cur.reading && document.body.classList.contains("aside"), left0 = FW.ask.side(), right0 = aside ? innerWidth - $("fdock").getBoundingClientRect().left : 0, w = innerWidth - left0 - right0, h = innerHeight, sideways = (right0 - left0) / 2, top = Math.max(8, FW.ask.top()), bot = aside ? (cur.phase !== "build" && $("fsay").textContent ? $("fsay").getBoundingClientRect().top - 4 : innerHeight - 8) : cur.reading && !FW.screen.low ? innerHeight - 40 : cur.reading ? innerHeight - 150 : ($("coach").hidden || FW.screen.low ? $("fdock") : $("coach")).getBoundingClientRect().top, free = Math.max(80, bot - top), tan = Math.tan((FOV * Math.PI) / 360);
     if (cur.kit) { const b = cur.kit.bounds(), bw = Math.max(5, b.x1 - b.x0) + 1, bh = b.y1 - b.y0 + 0.5, d = Math.max(bw / (2 * tan * (w / h)), (bh * h) / free / (2 * tan)) + 1, cx = (b.x0 + b.x1) / 2, cy = (b.y0 + b.y1) / 2; return { eye: cur.rig.localToWorld(v3a.set(cx, cy + 0.5, d)), look: cur.rig.localToWorld(v3b.set(cx, cy, 0)), shift: h / 2 - (top + bot) / 2, sideways, fov: FOV, focus: d * SC, range: 1.8, dim: 0.72 }; }
-    const used = Math.max(5, ...cur.rift.rows.map((r) => cur.st.rows[r.key].units + 1)), left = w < 700 ? 2.3 : 3.4, wide = used + left + 2.2, tall = cur.rift.rows.length * ROW + 0.7;
+    const used = Math.max(5, ...cur.rift.rows.map((r) => cur.st.rows[r.key].units + 1)), left = aside ? 2.6 : w < 700 ? 2.3 : 3.4, wide = used + left + 2.2, tall = cur.rift.rows.length * ROW + 0.7;
     const d = Math.max(wide / (2 * tan * (w / h)), (tall * h) / free / (2 * tan)) + 0.6, cx = (used + 2.2 - left) / 2, cy = ((cur.rift.rows.length - 1) * ROW) / 2 + 0.2;
     return { eye: cur.rig.localToWorld(v3a.set(cx, cy + 0.6, d)), look: cur.rig.localToWorld(v3b.set(cx, cy, 0)), shift: h / 2 - (top + bot) / 2, sideways, fov: FOV, focus: d * SC, range: 1.3, dim: 0.72 };
   }
